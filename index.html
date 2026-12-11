@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>THE SKILL ISSUE — What Employers Want</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+    <script src="script.js" defer></script>
+</head>
+<div class="fact-widget">
+    <div class="fact-popup" id="factPopup">
+        <button id="closeFact" aria-label="Close popup">×</button>
+        <span>✳ A LITTLE SOMETHING EXTRA</span>
+        <h3>Did you know?</h3>
+        <p id="factText">Explore what the data reveals.</p>
+    </div>
+
+    <button class="fact-button" id="factButton">
+        DID YOU KNOW? ✳
+    </button>
+</div>
+<body>
+<div class="reading-progress">
+    <div class="reading-progress-bar" id="readingBar"></div>
+</div>
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#home" class="logo">THE SKILL ISSUE<span>.</span></a>
+
+        <nav class="nav-links">
+            <a href="#about">THE STORY</a>
+            <a href="#data">THE DATA</a>
+            <a href="#findings">THE FINDINGS</a>
+            <a href="#conclusion">THE TAKEAWAY</a>
+        </nav>
+
+        <span class="issue-label">VOL. 01 / GEORGIA</span>
+    </header>
+
+
+    <!-- CHAPTER PROGRESS INDICATOR -->
+    <nav class="chapter-progress" aria-label="Chapter navigation">
+
+        <span class="progress-label">YOUR READING PROGRESS</span>
+
+        <a href="#about" class="progress-link active" aria-current="location">
+            <span class="progress-dot"></span>
+            <span class="progress-name">01 — THE STORY</span>
+        </a>
+
+        <a href="#data" class="progress-link">
+            <span class="progress-dot"></span>
+            <span class="progress-name">02 — THE DATA</span>
+        </a>
+
+        <a href="#findings" class="progress-link">
+            <span class="progress-dot"></span>
+            <span class="progress-name">03 — THE FINDINGS</span>
+        </a>
+
+        <a href="#conclusion" class="progress-link">
+            <span class="progress-dot"></span>
+            <span class="progress-name">04 — THE TAKEAWAY</span>
+        </a>
+
+    </nav>
+
+
+    <!-- HERO -->
+     <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    ↑
+</button>
+    <section class="hero" id="home">
+
+        <div class="hero-top">
+            <span>AN INVESTIGATION INTO THE GEORGIAN JOB MARKET</span>
+            <span>RESEARCH EDITION — 2026</span>
+        </div>
+
+        <div class="hero-content">
+
+            <div class="hero-sticker">THE FUTURE<br>OF WORK?</div>
+
+            <p class="eyebrow">A STUDY OF EMPLOYER EXPECTATIONS</p>
+
+            <h1>
+                SO, YOU<br>
+                WANT A <span>JOB?</span>
+            </h1>
+
+            <p class="hero-description">
+                Communication. Experience. Education.
+                What does the job market really expect
+                from its next generation of employees?
+            </p>
+
+            <a href="#about" class="hero-button">
+                GET THE FULL STORY <span>↘</span>
+            </a>
+
+        </div>
+
+        <div class="hero-bottom">
+            <span>SKILLS ARE THE NEW CURRENCY.</span>
+            <span>SCROLL TO EXPLORE ↓</span>
+        </div>
+
+    </section>
+
+
+    <!-- MOVING TEXT -->
+    <div class="ticker">
+        <div class="ticker-track">
+            <span>SKILLS ARE EVERYTHING ✳</span>
+            <span>WHAT EMPLOYERS WANT ✳</span>
+            <span>THE FUTURE OF WORK ✳</span>
+            <span>SKILLS ARE EVERYTHING ✳</span>
+            <span>WHAT EMPLOYERS WANT ✳</span>
+            <span>THE FUTURE OF WORK ✳</span>
+        </div>
+    </div>
+
+
+    <!-- CHAPTER 01: INTRODUCTION -->
+    <section class="section intro" id="about">
+
+        <div class="section-number reveal">01 / THE STORY</div>
+
+        <div class="intro-grid reveal">
+
+            <div>
+                <p class="eyebrow">LET'S SET THE SCENE</p>
+
+                <h2>
+                    The job market<br>
+                    has a <em>wishlist.</em>
+                </h2>
+            </div>
+
+            <div class="intro-text">
+                <p>
+                    Finding a job is about more than sending
+                    out a CV. Employers have expectations —
+                    from educational qualifications and
+                    professional experience to communication
+                    and teamwork.
+                </p>
+
+                <p>
+                    But which skills appear most frequently
+                    in job advertisements in Georgia?
+                    And what does this tell us about the
+                    current labour market?
+                </p>
+
+                <span class="handwritten">Let's investigate. ↗</span>
+            </div>
+
+        </div>
+
+        <div class="question-card reveal">
+            <span>THE BIG QUESTION</span>
+            <h3>What makes someone the ideal candidate?</h3>
+            <div class="question-decoration">?</div>
+        </div>
+
+    </section>
+
+
+    <!-- CHAPTER 02: DATA -->
+    <section class="section data-section" id="data">
+
+        <div class="section-number reveal">02 / THE DATA</div>
+
+        <div class="section-heading reveal">
+            <div>
+                <p class="eyebrow">NUMBERS DON'T LIE</p>
+                <h2>Let's talk <em>data.</em></h2>
+            </div>
+
+            <span class="side-note">
+                A closer look at<br>
+                employer expectations ↗
+            </span>
+        </div>
+
+        <p class="section-description reveal">
+            We examined job advertisements published on
+            Jobs.ge to identify the skills and qualifications
+            employers mention in their vacancy descriptions.
+        </p>
+
+        <div class="chart-card reveal">
+
+            <div class="chart-header">
+                <span>FIG. 01</span>
+                <span>EMPLOYER REQUIREMENTS</span>
+            </div>
+
+            <h3>What are employers looking for?</h3>
+
+            <div class="flourish-embed flourish-chart"
+                 data-src="visualisation/31202662">
+            </div>
+
+            <p class="chart-caption">
+                Source: Jobs.ge vacancy advertisements.
+                See the research methodology for details.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHAPTER 03: FINDINGS -->
+    <section class="section findings-section" id="findings">
+
+        <div class="section-number reveal">03 / THE FINDINGS</div>
+
+        <div class="section-heading reveal">
+            <div>
+                <p class="eyebrow">THE QUALIFICATIONS</p>
+                <h2>The paperwork.<br><em>Does it matter?</em></h2>
+            </div>
+        </div>
+
+        <p class="section-description reveal">
+            Beyond personal skills, employers may also set
+            expectations about formal education and previous
+            professional experience. Explore the two topics below.
+        </p>
+
+
+        <!-- INTERACTIVE CARDS -->
+        <div class="interactive-grid">
+
+            <!-- EDUCATION CARD -->
+            <article class="interactive-card education-card reveal">
+
+                <div class="interactive-card-top">
+                    <span class="card-number">01</span>
+                    <span class="card-label">FORMAL EDUCATION</span>
+                </div>
+
+                <div class="card-main">
+                    <div class="card-symbol">✳</div>
+
+                    <h3>Show us<br>your degree.</h3>
+
+                    <p>
+                        What educational qualifications
+                        do employers ask for?
+                    </p>
+                </div>
+
+                <div class="card-extra" id="education-details" hidden>
+                    <p>
+                        This part of the research explores
+                        the educational qualifications mentioned
+                        in the job advertisements.
+                    </p>
+                </div>
+
+                <button
+                    class="card-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="education-details">
+
+                    <span class="toggle-text">READ MORE</span>
+                    <span class="toggle-icon">+</span>
+
+                </button>
+
+            </article>
+
+
+            <!-- EXPERIENCE CARD -->
+            <article class="interactive-card experience-card reveal">
+
+                <div class="interactive-card-top">
+                    <span class="card-number">02</span>
+                    <span class="card-label">WORK EXPERIENCE</span>
+                </div>
+
+                <div class="card-main">
+                    <div class="card-symbol">✦</div>
+
+                    <h3>Have you<br>done this before?</h3>
+
+                    <p>
+                        How frequently do employers ask
+                        candidates for previous experience?
+                    </p>
+                </div>
+
+                <div class="card-extra" id="experience-details" hidden>
+                    <p>
+                        This part of the research examines
+                        how job advertisements describe
+                        previous professional experience
+                        as a candidate requirement.
+                    </p>
+                </div>
+
+                <button
+                    class="card-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="experience-details">
+
+                    <span class="toggle-text">READ MORE</span>
+                    <span class="toggle-icon">+</span>
+
+                </button>
+
+            </article>
+
+        </div>
+
+
+        <!-- SECOND FLOURISH VISUALIZATION -->
+        <div class="chart-card reveal">
+
+            <div class="chart-header">
+                <span>FIG. 02</span>
+                <span>EDUCATION & EXPERIENCE</span>
+            </div>
+
+            <h3>Degrees, diplomas & experience.</h3>
+
+            <div class="flourish-embed flourish-chart"
+                 data-src="visualisation/31205104">
+            </div>
+
+            <p class="chart-caption">
+                Source: Jobs.ge vacancy advertisements.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHAPTER 04: CONCLUSION -->
+    <section class="section conclusion" id="conclusion">
+
+        <div class="section-number reveal">04 / THE TAKEAWAY</div>
+
+        <div class="conclusion-content reveal">
+
+            <p class="eyebrow">THE FINE PRINT</p>
+
+            <h2>
+                So, what's<br>
+                the <em>verdict?</em>
+            </h2>
+
+            <p>
+                The job market is constantly evolving.
+                Understanding what employers expect
+                is one step towards understanding
+                the skills that matter in professional life.
+            </p>
+
+            <span class="conclusion-stamp">END OF REPORT ✳</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-top">
+            <h2>THE SKILL ISSUE<span>.</span></h2>
+            <p>AN INVESTIGATION INTO THE WORLD OF WORK.</p>
+        </div>
+
+        <div class="footer-bottom">
+            <span>RESEARCH PROJECT / GEORGIA / 2026</span>
+            <a href="#home">BACK TO TOP ↑</a>
+        </div>
+
+    </footer>
+
+
+    <!-- FLOURISH SCRIPT: INCLUDE ONLY ONCE -->
+    <script src="https://public.flourish.studio/resources/embed.js"></script>
+
+</body>
+</html>

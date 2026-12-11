@@ -1,0 +1,1106 @@
+
+/* =========================
+   1. COLORS AND RESET
+========================= */
+
+:root {
+    --cream: #F7F2E9;
+    --paper: #FFFCF6;
+    --ink: #30243B;
+    --orange: #E77D4B;
+    --lilac: #CDB9DE;
+    --pink: #E8BFC0;
+    --muted: #827887;
+    --line: #DDD4C8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+::selection {
+    background: var(--orange);
+    color: var(--ink);
+}
+
+
+/* =========================
+   2. NAVIGATION
+========================= */
+
+.navbar {
+    min-height: 76px;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.logo span,
+.footer h2 span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    gap: 27px;
+}
+
+.nav-links a {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--orange);
+}
+
+.issue-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+
+/* =========================
+   3. CHAPTER PROGRESS
+========================= */
+
+.chapter-progress {
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 90;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 20px 15px;
+    background: rgba(255, 252, 246, 0.94);
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    box-shadow: 0 5px 25px rgba(48, 36, 59, 0.08);
+    backdrop-filter: blur(10px);
+}
+
+.progress-label {
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    align-self: center;
+    margin-bottom: 5px;
+}
+
+.progress-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.progress-dot {
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--muted);
+    background: var(--cream);
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.progress-name {
+    position: absolute;
+    right: 27px;
+    white-space: nowrap;
+
+    background: var(--ink);
+    color: var(--cream);
+    padding: 8px 11px;
+    border-radius: 3px;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(5px);
+    transition: 0.25s ease;
+}
+
+.progress-link:hover .progress-name,
+.progress-link.active .progress-name {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.progress-link.active .progress-dot {
+    background: var(--orange);
+    border-color: var(--orange);
+    transform: scale(1.4);
+    box-shadow: 0 0 0 4px rgba(231, 125, 75, 0.18);
+}
+
+
+/* =========================
+   4. HERO
+========================= */
+
+.hero {
+    min-height: 690px;
+    padding: 30px 8% 25px;
+    background: var(--ink);
+    color: var(--cream);
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 50%;
+    right: -120px;
+    top: 100px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 50%;
+    right: -50px;
+    top: 170px;
+}
+
+.hero-top,
+.hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--pink);
+
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    padding: 65px 0;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+    color: var(--orange);
+}
+
+.hero h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(65px, 11vw, 145px);
+    line-height: 0.91;
+    letter-spacing: -6px;
+}
+
+.hero h1 span {
+    color: var(--orange);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 410px;
+    margin-top: 30px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #D7CFD9;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+
+    background: var(--orange);
+    color: var(--ink);
+
+    padding: 15px 22px;
+    margin-top: 30px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    transition: 0.3s ease;
+}
+
+.hero-button:hover {
+    background: var(--cream);
+    transform: translateY(-4px);
+}
+
+.hero-button span {
+    font-size: 18px;
+}
+
+.hero-sticker {
+    position: absolute;
+    right: 8%;
+    top: 0;
+
+    width: 105px;
+    height: 105px;
+    background: var(--lilac);
+    color: var(--ink);
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    transform: rotate(12deg);
+    animation: sticker-float 4s ease-in-out infinite;
+}
+
+
+/* =========================
+   5. MOVING TICKER
+========================= */
+
+.ticker {
+    overflow: hidden;
+    background: var(--orange);
+    color: var(--ink);
+    padding: 15px 0;
+    white-space: nowrap;
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-move 28s linear infinite;
+}
+
+.ticker-track span {
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-right: 45px;
+}
+
+@keyframes ticker-move {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes sticker-float {
+    0%, 100% {
+        transform: translateY(0) rotate(12deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(7deg);
+    }
+}
+
+
+/* =========================
+   6. GENERAL SECTIONS
+========================= */
+
+.section {
+    padding: 110px 10%;
+    position: relative;
+}
+
+.section-number {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--orange);
+
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 17px;
+    margin-bottom: 65px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.section h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(45px, 7vw, 85px);
+    line-height: 1.05;
+    letter-spacing: -3px;
+}
+
+.section h2 em {
+    color: var(--orange);
+}
+
+.section-description {
+    max-width: 600px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.side-note {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+    text-align: right;
+}
+
+
+/* =========================
+   7. INTRODUCTION
+========================= */
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.intro-text {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.intro-text p + p {
+    margin-top: 20px;
+}
+
+.handwritten {
+    display: inline-block;
+    margin-top: 25px;
+    color: var(--orange);
+
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 22px;
+
+    transform: rotate(-4deg);
+}
+
+.question-card {
+    position: relative;
+    background: var(--lilac);
+    padding: 45px;
+    margin-top: 80px;
+    overflow: hidden;
+    transform: rotate(-1deg);
+}
+
+.question-card > span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.question-card h3 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(28px, 4vw, 46px);
+    margin-top: 18px;
+    max-width: 650px;
+}
+
+.question-decoration {
+    position: absolute;
+    right: 40px;
+    top: 0;
+
+    font-family: "Playfair Display", serif;
+    font-size: 160px;
+    opacity: 0.15;
+}
+
+
+/* =========================
+   8. DATA AND CHARTS
+========================= */
+
+.data-section {
+    background: var(--paper);
+}
+
+.chart-card {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 35px;
+    margin-top: 45px;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 15px;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--orange);
+}
+
+.chart-card h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    margin: 25px 0;
+}
+
+.flourish-embed {
+    width: 100%;
+    min-height: 450px;
+}
+
+.chart-caption {
+    font-size: 10px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 15px;
+    margin-top: 20px;
+}
+
+
+/* =========================
+   9. INTERACTIVE CARDS
+========================= */
+
+.interactive-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin: 55px 0;
+}
+
+.interactive-card {
+    min-height: 390px;
+    padding: 32px;
+
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.education-card {
+    background: var(--pink);
+}
+
+.experience-card {
+    background: var(--lilac);
+}
+
+.interactive-card:hover {
+    transform: translateY(-9px) rotate(-0.5deg);
+    box-shadow: 0 15px 30px rgba(48, 36, 59, 0.10);
+}
+
+.interactive-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-number {
+    font-family: "Playfair Display", serif;
+    font-size: 45px;
+    font-style: italic;
+}
+
+.card-label {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.card-main {
+    position: relative;
+    margin-top: 35px;
+}
+
+.card-symbol {
+    position: absolute;
+    right: 5px;
+    top: -35px;
+
+    font-size: 75px;
+    opacity: 0.22;
+
+    transition: transform 0.4s ease;
+}
+
+.interactive-card:hover .card-symbol {
+    transform: rotate(25deg) scale(1.12);
+}
+
+.interactive-card h3 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(35px, 4vw, 55px);
+    line-height: 1;
+    max-width: 350px;
+}
+
+.interactive-card .card-main p {
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 280px;
+    margin-top: 20px;
+}
+
+.card-extra {
+    padding: 16px 0 5px;
+    margin-top: 15px;
+    border-top: 1px solid rgba(48, 36, 59, 0.25);
+
+    font-size: 12px;
+    line-height: 1.8;
+
+    animation: card-open 0.35s ease both;
+}
+
+.card-extra[hidden] {
+    display: none;
+}
+
+@keyframes card-open {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-toggle {
+    width: 100%;
+    margin-top: auto;
+    padding: 18px 0 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: none;
+    border: none;
+    border-top: 1px solid rgba(48, 36, 59, 0.35);
+
+    color: var(--ink);
+    cursor: pointer;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-align: left;
+}
+
+.toggle-icon {
+    font-size: 25px;
+    font-weight: 400;
+    transition: transform 0.3s ease;
+}
+
+.card-toggle[aria-expanded="true"] .toggle-icon {
+    transform: rotate(45deg);
+}
+
+.card-toggle:hover .toggle-text {
+    color: white;
+}
+
+.card-toggle:focus-visible,
+.navbar a:focus-visible,
+.chapter-progress a:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 5px;
+}
+
+
+/* =========================
+   10. CONCLUSION
+========================= */
+
+.conclusion {
+    background: var(--ink);
+    color: var(--cream);
+    min-height: 600px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.conclusion .section-number {
+    border-color: #594B62;
+}
+
+.conclusion-content {
+    max-width: 750px;
+    position: relative;
+}
+
+.conclusion-content h2 {
+    font-size: clamp(60px, 9vw, 110px);
+}
+
+.conclusion-content h2 em {
+    color: var(--orange);
+}
+
+.conclusion-content > p:not(.eyebrow) {
+    max-width: 500px;
+    color: #D7CFD9;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-top: 30px;
+}
+
+.conclusion-stamp {
+    display: inline-block;
+    color: var(--pink);
+    border: 1px solid var(--pink);
+    padding: 12px 20px;
+    margin-top: 35px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    transform: rotate(-5deg);
+}
+
+
+/* =========================
+   11. FOOTER
+========================= */
+
+.footer {
+    padding: 55px 8% 25px;
+    background: var(--cream);
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 50px;
+}
+
+.footer h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(30px, 5vw, 55px);
+}
+
+.footer-top p,
+.footer-bottom {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    color: var(--muted);
+}
+
+
+/* =========================
+   12. SCROLL REVEAL
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================
+   13. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1000px) {
+
+    .chapter-progress {
+        right: 10px;
+        padding: 15px 12px;
+    }
+
+    .progress-label {
+        display: none;
+    }
+
+    .progress-name {
+        font-size: 8px;
+    }
+
+    .section {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .issue-label {
+        display: none;
+    }
+
+    .hero {
+        min-height: 600px;
+    }
+
+    .hero-sticker {
+        right: 0;
+        width: 80px;
+        height: 80px;
+        font-size: 10px;
+    }
+
+    .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .interactive-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    html {
+        scroll-padding-top: 120px;
+    }
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .nav-links a {
+        font-size: 8px;
+    }
+
+    .hero {
+        min-height: 600px;
+        padding: 25px 6%;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .hero-top,
+    .hero-bottom {
+        font-size: 7px;
+        gap: 15px;
+    }
+
+    .hero-sticker {
+        top: -45px;
+        right: 0;
+    }
+
+    .section {
+        padding: 75px 7%;
+    }
+
+    .section-number {
+        margin-bottom: 40px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .question-card {
+        padding: 30px;
+    }
+
+    .chart-card {
+        padding: 20px;
+    }
+
+    .interactive-card {
+        padding: 25px;
+        min-height: 370px;
+    }
+
+    .chapter-progress {
+        top: auto;
+        bottom: 12px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+
+        flex-direction: row;
+        gap: 17px;
+
+        padding: 12px 17px;
+        border-radius: 30px;
+    }
+
+    .progress-name,
+    .progress-label {
+        display: none;
+    }
+
+    .progress-dot {
+        width: 11px;
+        height: 11px;
+    }
+
+    .footer-top,
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+}
+
+
+/* =========================
+   14. REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    z-index: 9999;
+    background: transparent;
+}
+
+.reading-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--orange);
+    transition: width 0.1s linear;
+}
+.fact-widget {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    z-index: 150;
+}
+
+.fact-button {
+    background: var(--orange);
+    color: var(--ink);
+    border: none;
+    padding: 14px 18px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #30243B22;
+}
+
+.fact-popup {
+    display: none;
+    width: 270px;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 25px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 0 10px 30px #30243B33;
+}
+
+.fact-popup.show {
+    display: block;
+    animation: card-open 0.3s ease;
+}
+
+.fact-popup span {
+    color: var(--orange);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.fact-popup h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.fact-popup p {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#closeFact {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+.back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 120;
+
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 22px;
+
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s ease;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.back-to-top:hover {
+    background: var(--orange);
+    color: var(--ink);
+    transform: translateY(-5px);
+}
